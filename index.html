@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#059669">
+  <title>VitalisNutricion - Control</title>
+  <link rel="manifest" href="manifest.json">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root { --primary: #059669; --bg: #f0fdf4; --card: #ffffff; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); margin: 0; padding: 16px; color: #1e293b; }
+    .container { max-width: 600px; margin: 0 auto; }
+    .header-brand { text-align: center; margin-bottom: 20px; }
+    .header-brand h1 { margin: 0; color: var(--primary); font-size: 1.6rem; }
+    .header-brand p { margin: 4px 0 0; color: #475569; font-size: 0.9rem; }
+    .card { background: var(--card); padding: 20px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    h2 { margin-top: 0; font-size: 1.2rem; color: var(--primary); }
+    .checkbox-group, .form-group { margin-bottom: 15px; }
+    label { display: block; margin-bottom: 5px; font-weight: 600; font-size: 0.9rem; }
+    input[type="text"], input[type="number"], input[type="datetime-local"] { width: 100%; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; box-sizing: border-box; }
+    .inline-label { display: inline-flex; align-items: center; gap: 6px; font-weight: normal; margin-right: 12px; margin-bottom: 8px; }
+    button { width: 100%; background: var(--primary); color: white; border: none; padding: 12px; border-radius: 6px; font-weight: bold; cursor: pointer; font-size: 1rem; }
+    button:active { opacity: 0.9; }
+    .chart-container { position: relative; width: 100%; height: 320px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-brand">
+      <h1>VitalisNutricion</h1>
+      <p>Seguimiento de Composición Corporal</p>
+    </div>
+
+    <div class="card">
+      <h2>Parámetros Activos</h2>
+      <div class="checkbox-group">
+        <label class="inline-label"><input type="checkbox" id="chkPeso" checked onchange="toggleInputs()"> Peso</label>
+        <label class="inline-label"><input type="checkbox" id="chkMusculo" checked onchange="toggleInputs()"> Músculo Esquelético</label>
+        <label class="inline-label"><input type="checkbox" id="chkGrasa" checked onchange="toggleInputs()"> Grasa Corporal</label>
+        <label class="inline-label"><input type="checkbox" id="chkImc" checked onchange="toggleInputs()"> IMC</label>
+        <label class="inline-label"><input type="checkbox" id="chkPgc" checked onchange="toggleInputs()"> PGC (%)</label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Nuevo Registro</h2>
+      <form id="healthForm">
+        <div class="form-group">
+          <label for="username">Nombre / ID del Paciente</label>
+          <input type="text" id="username" placeholder="Ej. Ana García o PAC-01" required>
+        </div>
+
+        <div class="form-group">
+          <label for="age">Edad</label>
+          <input type="number" id="age" placeholder="Ej. 32" min="1" max="120" required>
+        </div>
+
+        <div class="form-group">
+          <label for="timestamp">Fecha y Hora</label>
+          <input type="datetime-local" id="timestamp" required>
+        </div>
+        
+        <div class="form-group" id="groupPeso">
+          <label for="peso">Peso (kg)</label>
+          <input type="number" step="0.1" id="peso" placeholder="Ej. 68.5">
+        </div>
+
+        <div class="form-group" id="groupMusculo">
+          <label for="musculo">Masa de Músculo Esquelético (kg)</label>
+          <input type="number" step="0.1" id="musculo" placeholder="Ej. 28.4">
+        </div>
+
+        <div class="form-group" id="groupGrasa">
+          <label for="grasa">Grasa Corporal (kg)</label>
+          <input type="number" step="0.1" id="grasa" placeholder="Ej. 16.2">
+        </div>
+
+        <div class="form-group" id="groupImc">
+          <label for="imc">IMC (kg/m²)</label>
+          <input type="number" step="0.1" id="imc" placeholder="Ej. 23.1">
+        </div>
+
+        <div class="form-group" id="groupPgc">
+          <label for="pgc">Porcentaje de Grasa Corporal - PGC (%)</label>
+          <input type="number" step="0.1" id="pgc" placeholder="Ej. 21.5">
+        </div>
+
+        <button type="submit">Guardar Evaluación</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>Evolución Temporal</h2>
+      <div class="chart-container">
+        <canvas id="healthChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
