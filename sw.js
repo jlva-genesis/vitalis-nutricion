@@ -1,4 +1,4 @@
-const CACHE_NAME = 'vitalis-pwa-v2';
+const CACHE_NAME = 'vitalis-pwa-v3';
 const ASSETS = [
   './',
   './index.html',
