@@ -1,9 +1,10 @@
-const CACHE_NAME = 'vitalis-pwa-v1';
+const CACHE_NAME = 'vitalis-pwa-v2';
 const ASSETS = [
   './',
   './index.html',
   './app.js',
   './manifest.json',
+  './logo.png',
   'https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js'
 ];
 
