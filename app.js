@@ -1,4 +1,3 @@
-// PEGA AQUÍ LA NUEVA URL DE APPS SCRIPT DE VITALISNUTRICION
 const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwshGpeJMeIParlgMunSyL8cVrfZjKczZD0X96hcqdmtFaZpuDX6ZhJtnGw33Wljk621Q/exec';
 
 let chart = null;
@@ -61,12 +60,11 @@ document.getElementById('healthForm').addEventListener('submit', async (e) => {
   logs.sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp));
   localStorage.setItem('vitalis_logs', JSON.stringify(logs));
 
-  // 2. Enviar a Google Sheets
+  // 2. Enviar a Google Sheets (sin cabecera Content-Type para evitar bloqueo CORS)
   try {
-    fetch(GOOGLE_SCRIPT_URL, {
+    await fetch(GOOGLE_SCRIPT_URL, {
       method: 'POST',
       mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(record)
     });
     alert('Evaluación guardada en VitalisNutricion.');
