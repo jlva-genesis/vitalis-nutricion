@@ -1,5 +1,5 @@
 // PEGA AQUÍ LA NUEVA URL DE APPS SCRIPT DE VITALISNUTRICION
-const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/VitalisNutricion_DB/exec';
+const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwshGpeJMeIParlgMunSyL8cVrfZjKczZD0X96hcqdmtFaZpuDX6ZhJtnGw33Wljk621Q/exec';
 
 let chart = null;
 
