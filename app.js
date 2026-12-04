@@ -61,11 +61,12 @@ document.getElementById('healthForm').addEventListener('submit', async (e) => {
   localStorage.setItem('vitalis_logs', JSON.stringify(logs));
 
   // 2. Enviar a Google Sheets (sin cabecera Content-Type para evitar bloqueo CORS)
+  // 2. Enviar a Google Sheets por parámetros URL (evita el error 401 por redirección POST)
   try {
-    await fetch(GOOGLE_SCRIPT_URL, {
-      method: 'POST',
-      mode: 'no-cors',
-      body: JSON.stringify(record)
+    const params = new URLSearchParams(record).toString();
+    await fetch(`${GOOGLE_SCRIPT_URL}?${params}`, {
+      method: 'GET',
+      mode: 'no-cors'
     });
     alert('Evaluación guardada en VitalisNutricion.');
   } catch (err) {
